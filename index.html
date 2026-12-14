@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LoRaWAN packet decoder</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>LoRaWAN packet decoder</h1>
+    <button type="button" id="theme-toggle" aria-label="Toggle light/dark theme">Theme</button>
+  </header>
+
+  <main>
+    <form id="decoder-form" action="#">
+      <fieldset>
+        <legend>Packet</legend>
+        <p>
+          <label for="packet">Packet (hex)</label>
+          <textarea id="packet" name="packet" rows="3" cols="70" required></textarea>
+        </p>
+        <p>
+          <label for="version">LoRaWAN version</label>
+          <select id="version" name="version">
+            <option value="1.0.4">1.0.4</option>
+            <option value="1.1">1.1</option>
+          </select>
+        </p>
+      </fieldset>
+
+      <fieldset class="field-grid">
+        <legend>Keys (hex, leave empty when not needed)</legend>
+        <p data-versions="1.1"><label for="key-nwkkey">NwkKey</label>
+           <input type="text" id="key-nwkkey" name="nwkkey" size="40"></p>
+        <p data-versions="1.0.4 1.1"><label for="key-appkey">AppKey</label>
+           <input type="text" id="key-appkey" name="appkey" size="40"></p>
+        <p data-versions="1.0.4"><label for="key-nwkskey">NwkSKey</label>
+           <input type="text" id="key-nwkskey" name="nwkskey" size="40"></p>
+        <p data-versions="1.1"><label for="key-snwksintkey">SNwkSIntKey</label>
+           <input type="text" id="key-snwksintkey" name="snwksintkey" size="40"></p>
+        <p data-versions="1.1"><label for="key-fnwksintkey">FNwkSIntKey</label>
+           <input type="text" id="key-fnwksintkey" name="fnwksintkey" size="40"></p>
+        <p data-versions="1.1"><label for="key-nwksenckey">NwkSEncKey</label>
+           <input type="text" id="key-nwksenckey" name="nwksenckey" size="40"></p>
+        <p data-versions="1.0.4 1.1"><label for="key-appskey">AppSKey</label>
+           <input type="text" id="key-appskey" name="appskey" size="40"></p>
+      </fieldset>
+
+      <fieldset class="field-grid">
+        <legend>Device context</legend>
+        <p data-versions="1.0.4 1.1"><label for="ctx-fcnt-up">FCntUp</label>
+           <input type="number" id="ctx-fcnt-up" name="fcnt_up" min="0" value="0"></p>
+        <p data-versions="1.0.4 1.1"><label for="ctx-fcnt-down">FCntDown</label>
+           <input type="number" id="ctx-fcnt-down" name="fcnt_down" min="0"></p>
+        <p data-versions="1.1"><label for="ctx-n-fcnt-down">NFCntDown</label>
+           <input type="number" id="ctx-n-fcnt-down" name="n_fcnt_down" min="0"></p>
+        <p data-versions="1.1"><label for="ctx-a-fcnt-down">AFCntDown</label>
+           <input type="number" id="ctx-a-fcnt-down" name="a_fcnt_down" min="0"></p>
+        <p data-versions="1.1"><label for="ctx-tx-dr">TxDr</label>
+           <input type="number" id="ctx-tx-dr" name="tx_dr" min="0"></p>
+        <p data-versions="1.1"><label for="ctx-tx-ch">TxCh</label>
+           <input type="number" id="ctx-tx-ch" name="tx_ch" min="0"></p>
+        <p data-versions="1.1"><input type="checkbox" id="ctx-legacy-fopts" name="legacy_fopts">
+           <label for="ctx-legacy-fopts">Legacy FOpts encryption (no errata)</label></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Join-accept context (only for JoinAccept packets)</legend>
+        <p data-versions="1.0.4 1.1">
+          <label for="join-request">Join-request packet (hex)</label>
+          <textarea id="join-request" name="join_request" rows="2" cols="70"></textarea>
+        </p>
+        <p data-versions="1.1">
+          <label for="join-eui">JoinEUI (hex, ReJoin type 0/2 with OptNeg)</label>
+          <input type="text" id="join-eui" name="join_eui" size="40">
+        </p>
+      </fieldset>
+
+      <p><button type="submit" id="decode">Decode</button></p>
+    </form>
+
+    <section aria-label="Error">
+      <h2>Error</h2>
+      <p id="error" role="alert"></p>
+    </section>
+
+    <section aria-label="Result">
+      <h2>Result</h2>
+      <div id="result"></div>
+    </section>
+  </main>
+
+  <script src="vendor/aes.js"></script>
+  <script src="js/crypto.js"></script>
+  <script src="js/constants.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

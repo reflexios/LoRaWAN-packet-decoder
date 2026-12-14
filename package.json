@@ -1,0 +1,5 @@
+{
+  "type": "module",
+  "private": true,
+  "description": "LoRaWAN single-page decoder"
+}
